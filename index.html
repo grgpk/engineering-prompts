@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Local Prompt Library</p>
+        <h1>Capture the prompts you actually reuse.</h1>
+        <p class="hero-copy">
+          Save prompt snippets locally, scan them quickly, and remove stale ones
+          without leaving the page.
+        </p>
+      </section>
+
+      <section class="panel panel-form" aria-labelledby="prompt-form-title">
+        <div class="panel-header">
+          <h2 id="prompt-form-title">New Prompt</h2>
+          <p>Stored directly in your browser with localStorage.</p>
+        </div>
+
+        <form id="prompt-form" class="prompt-form">
+          <label class="field">
+            <span>Prompt Title</span>
+            <input
+              id="prompt-title"
+              name="title"
+              type="text"
+              maxlength="80"
+              placeholder="Example: API error triage"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Prompt Content</span>
+            <textarea
+              id="prompt-content"
+              name="content"
+              rows="7"
+              placeholder="Paste the prompt content here..."
+              required
+            ></textarea>
+          </label>
+
+          <button class="save-button" type="submit">Save Prompt</button>
+        </form>
+      </section>
+
+      <section
+        class="panel panel-library"
+        aria-labelledby="saved-prompts-title"
+      >
+        <div class="panel-header">
+          <h2 id="saved-prompts-title">Saved Prompts</h2>
+          <p id="prompt-count">0 prompts saved</p>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <p>
+            No prompts saved yet. Add one above to start building your library.
+          </p>
+        </div>
+
+        <div id="prompt-list" class="prompt-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
